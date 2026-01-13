@@ -1,0 +1,159 @@
+# Context Prompt: Receipt Tracker – Single Page Photo Upload
+
+## Project Overview
+Buat sebuah **single-page web application** bernama **Receipt Tracker** yang memungkinkan user:
+- Mengunggah foto struk (receipt)
+- Mengambil foto langsung dari kamera (camera access)
+- Mengirim hasil foto ke **n8n Webhook** sebagai backend (tanpa backend custom)
+
+Aplikasi hanya fokus pada **frontend UI Mobile Responsive + client-side logic**.
+
+---
+
+## Tech Stack
+- **Framework**: Next.js (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **State Management**: React Hooks
+- **Camera Access**: Web Media API (`navigator.mediaDevices.getUserMedia`)
+- **Upload Target**: n8n Webhook (HTTP POST – multipart/form-data)
+- **No custom backend**
+
+---
+
+## Design Reference
+- UI terinspirasi dari:
+  https://dribbble.com/shots/23132346-Upload-Photo
+
+### Design Principles
+- Clean & minimal
+- Mobile-first
+- Card-based layout
+- Soft shadows & rounded corners
+- Clear CTA (Call To Action)
+
+---
+
+## Branding
+- **App Name**: Receipt Tracker
+- **Logo**:
+  - Gunakan **placeholder logo dari Unsplash**
+  - Logo berbentuk simple (icon-style)
+  - Diletakkan di top-center atau top-left
+
+---
+
+## Page Structure (Single Page)
+
+### 1. Header
+- Logo (Unsplash image placeholder)
+- Title: **Receipt Tracker**
+- Subtitle: *Upload or capture your receipt instantly*
+
+---
+
+### 2. Upload Section
+#### Features:
+- Upload foto dari device
+- Drag & drop area
+- Preview gambar setelah upload
+
+#### UI Elements:
+- Upload card container
+- Dashed border upload zone
+- Upload icon
+- Text:
+  - “Upload your receipt”
+  - “PNG, JPG up to 10MB”
+
+---
+
+### 3. Camera Capture Section
+#### Features:
+- Access kamera (permission-based)
+- Live camera preview
+- Capture button
+- Preview hasil foto
+
+#### UI Elements:
+- Camera frame
+- Capture button (rounded, icon-based)
+- Retake option
+
+---
+
+### 4. Action Buttons
+- **Upload & Process** (Primary CTA)
+- Disabled state jika tidak ada foto
+- Loading state saat upload ke webhook
+
+---
+
+## n8n Webhook Integration
+- Endpoint: `POST {N8N_WEBHOOK_URL}`
+- Request type: `multipart/form-data`
+- Payload:
+  - `file`: image (blob/file)
+  - `source`: `"upload"` | `"camera"`
+  - `timestamp`
+
+---
+
+## UX States
+- Idle
+- Image selected
+- Camera active
+- Uploading (loading spinner)
+- Success
+- Error (upload gagal / permission ditolak)
+
+---
+
+## Accessibility
+- Keyboard navigable
+- Proper button labels
+- Camera permission error handling
+- Mobile responsive
+
+---
+
+## Folder Structure (Next.js App Router)
+app/
+├─ page.tsx
+├─ layout.tsx
+└─ globals.css
+
+components/
+├─ UploadCard.tsx
+├─ CameraCapture.tsx
+├─ ImagePreview.tsx
+└─ Button.tsx
+
+lib/
+└─ upload.ts
+
+types/
+└─ upload.ts
+
+---
+
+## Constraints
+- Tidak menggunakan backend custom
+- Tidak menyimpan file di server Next.js
+- Semua proses upload langsung ke n8n
+- Fokus pada UI & UX
+
+---
+
+## Expected Output
+- Clean, production-ready UI
+- Fully functional camera & upload
+- Tailwind-based styling
+- Type-safe (TypeScript)
+- Easy to connect ke n8n workflow
+- Mobile Responsive
+
+---
+
+## Goal
+Menyediakan single-page receipt uploader yang modern, cepat, dan siap diintegrasikan dengan automation pipeline menggunakan n8n.
